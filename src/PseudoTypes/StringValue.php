@@ -16,8 +16,7 @@ namespace phpDocumentor\Reflection\PseudoTypes;
 use phpDocumentor\Reflection\PseudoType;
 use phpDocumentor\Reflection\Type;
 use phpDocumentor\Reflection\Types\String_;
-
-use function sprintf;
+use PHPStan\PhpDocParser\Ast\ConstExpr\ConstExprStringNode;
 
 /** @psalm-immutable */
 class StringValue extends String_ implements PseudoType
@@ -42,6 +41,6 @@ class StringValue extends String_ implements PseudoType
 
     public function __toString(): string
     {
-        return sprintf('"%s"', $this->value);
+        return (string) new ConstExprStringNode($this->value, ConstExprStringNode::DOUBLE_QUOTED);
     }
 }

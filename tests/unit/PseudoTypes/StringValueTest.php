@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace phpDocumentor\Reflection\PseudoTypes;
 
+use phpDocumentor\Reflection\TypeResolver;
 use phpDocumentor\Reflection\Types\String_;
 use PHPUnit\Framework\TestCase;
 
@@ -25,6 +26,13 @@ final class StringValueTest extends TestCase
 
         $this->assertSame($value, $type->getValue());
         $this->assertEquals(new String_(), $type->underlyingType());
+    }
+
+    public function testEscapedValueRoundTrip(): void
+    {
+        $value = new StringValue("a\"b\\next\nline");
+
+        $this->assertEquals($value, (new TypeResolver())->resolve((string) $value));
     }
 
     public function testToString(): void
