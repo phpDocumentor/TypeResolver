@@ -29,7 +29,7 @@ jobs:
 
   dependency-analysis:
     name: "Dependency analysis"
-    uses: "phpDocumentor/.github/.github/workflows/dependency-analysis.yml@v0.9"
+    uses: "phpDocumentor/.github/.github/workflows/dependency-analysis.yml@v0.10"
     with:
       php-extensions: "none, ctype, dom, json, mbstring, phar, simplexml, tokenizer, xml, xmlwriter, fileinfo, iconv"
       composer-root-version: "1.x-dev"
