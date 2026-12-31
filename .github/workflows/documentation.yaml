@@ -3,17 +3,17 @@
 name: "Documentation"
 
 on: # yamllint disable-line rule:truthy
-    push:
-        branches:
-            - "2.x"
-    workflow_dispatch: null
+  push:
+    branches:
+      - "2.x"
+  workflow_dispatch: null
 
 jobs:
-    run:
-        name: "Documentation"
-        uses: "phpDocumentor/.github/.github/workflows/documentation.yml@main"
-        with:
-            deploy: true
-            component: "type-resolver"
-        secrets:
-            token: "${{ secrets.BOT_TOKEN }}"
+  run:
+    name: "Documentation"
+    uses: "phpDocumentor/.github/.github/workflows/documentation.yml@main"
+    with:
+      deploy: true
+      component: "type-resolver"
+    secrets:
+      token: "${{ secrets.BOT_TOKEN }}"
