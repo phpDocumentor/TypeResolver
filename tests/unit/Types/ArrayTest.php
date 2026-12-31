@@ -69,6 +69,11 @@ final class ArrayTest extends TestCase
             'array of single type' => [new Array_(new String_()), 'string[]'],
             'multidimensional array' => [new Array_(new Array_(new String_())), 'string[][]'],
             'array of compound type' => [new Array_(new Compound([new Integer(), new String_()])), 'array<int|string>'],
+            'array of compound type ending with an array' => [
+                new Array_(new Compound([new Integer(), new Array_(new String_())])),
+                'array<int|string[]>',
+            ],
+            'array of nullable array' => [new Array_(new Nullable(new Array_(new String_()))), 'array<?string[]>'],
             'array with key type' => [new Array_(new String_(), new Integer()), 'array<int, string>'],
             'array of array shapes' => [
                 new Array_(
