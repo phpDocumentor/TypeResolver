@@ -14,7 +14,6 @@ declare(strict_types=1);
 namespace phpDocumentor\Reflection\Types;
 
 use function preg_match;
-use function substr;
 
 /**
  * Represents an array type as described in the PSR-5, the PHPDoc Standard.
@@ -41,7 +40,7 @@ class Array_ extends AbstractList
             return 'array<' . $this->keyType . ', ' . $valueTypeString . '>';
         }
 
-        if (!preg_match('/[^\w\\\\]/', $valueTypeString) || substr($valueTypeString, -2, 2) === '[]') {
+        if (preg_match('/^[\w\\\\]+(\[\])*$/', $valueTypeString)) {
             return $valueTypeString . '[]';
         }
 
