@@ -112,7 +112,7 @@ use phpDocumentor\Reflection\Types;
 class Classy
 {
     /**
-     * @var Types\Context
+     * @param Types\Context $context
      * @see Classy::otherFunction()
      */
     public function __construct($context) {}
@@ -121,7 +121,7 @@ class Classy
 }
 ```
 
-Suppose that you would want to resolve (and expand) the type in the `@var` tag and the element name in the `@see` tag.
+Suppose that you would want to resolve (and expand) the type in the `@param` tag and the element name in the `@see` tag.
 
 For the resolvers to know how to expand partial names you have to provide a bit of _Context_ for them by instantiating a new class named `\phpDocumentor\Reflection\Types\Context` with the name of the namespace and the aliases that are in play.
 
@@ -154,7 +154,7 @@ $context = $contextFactory->createForNamespace('\My\Example', file_get_contents(
 
 After you have obtained a Context it is just a matter of passing it along with the `resolve` method of either Resolver class as second argument and the Resolvers will take this into account when resolving partial names.
 
-To obtain the resolved class name for the `@var` tag in the example above you can do:
+To obtain the resolved class name for the `@param` tag in the example above you can do:
 
 ```php
 $typeResolver = new \phpDocumentor\Reflection\TypeResolver();
